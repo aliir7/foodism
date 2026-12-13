@@ -2,7 +2,7 @@
 let startup: Promise<unknown> | undefined;
 export function ensureMocks() {
   return (startup ??= import('./mocks/browser')
-    .then(({ worker }) => worker.start({ onUnhandledRequest: 'bypass' }))
+    .then(({ worker }) => worker.start({ onUnhandledFrame: 'bypass' }))
     .catch((error) => {
       startup = undefined;
       throw error;
