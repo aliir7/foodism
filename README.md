@@ -44,3 +44,10 @@ QA selectors scoped to the hero, synchronized slide timer and progress, swipe ax
 Upgrade Vitest to 5.1.2 to address the audit findings in Vitest, @vitest/mocker and tinypool. Vitest 5.1.2 supports the installed Vite 6.4 series and requires Node 22.12+ (within the project's Node 22.x environment). The temporary security branch regenerates the lockfile and runs clean installation, audits, unit tests, app/Storybook builds and E2E before merging. CI rejects high/critical advisories and mismatched lockfiles on main.
 
 Verified security release: [QA run](https://github.com/aliir7/foodism/actions/runs/49097439639) reported 14/14 unit tests, 34/34 browser tests, zero npm audit findings (including development dependencies), and no deprecated packages. The verified lockfile is committed. CI and Vercel now use npm ci; the temporary lockfile-writing job has been removed. See [release QA](docs/RELEASE-QA.md).
+
+## v1.3.0 — Offers and contact
+
+- 14 standalone items, four fixed deals and a three-step meal builder. The menu prices in `src/data.ts` drive pricing in `src/deals.ts`. MSW revalidates the composition and recalculates totals.
+- One code per order. FOOD15 takes 15% off eligible standalone items from 300,000 tomans. DUO20 takes an additional 20% off the discounted duo meal. Delivery is excluded. See `src/order.ts` for the campaign cutoff (Tehran time).
+- Configure the sample branch in `src/branch.tsx` before using real contact details. Leave tel and instagramUrl empty for inactive destinations. The map uses Leaflet with OpenStreetMap tiles and a labeled schematic if tiles are unavailable. Contact requests are simulated locally by MSW and are not delivered.
+- Offers and Contact load separately. Motion respects reduced motion preferences. The home page and checkout do not load Leaflet or Motion on first visit.

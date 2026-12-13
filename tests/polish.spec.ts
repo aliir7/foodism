@@ -6,5 +6,5 @@ test('toast and new about/footer',async({page})=>{
  await expect(page.getByText('برگر کلاسیک به سبد اضافه شد')).toHaveCount(0);
  await page.goto('/about');await expect(page.getByRole('heading',{name:'درباره فودیسم'})).toBeVisible();
  await expect(page.locator('footer').getByText('علی رضایی')).toBeVisible();
- await expect(page.getByText('فودیسم یک برند مفهومی و پروژه پورتفولیو است.',{exact:false})).toBeVisible();
+ await expect(page.locator('body')).not.toContainText('پورتفولیو');
 });
