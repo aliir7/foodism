@@ -42,3 +42,5 @@ QA selectors scoped to the hero, synchronized slide timer and progress, swipe ax
 
 ## v1.2.2 — Test tooling security
 Upgrade Vitest to 5.1.2 to address the audit findings in Vitest, @vitest/mocker and tinypool. Vitest 5.1.2 supports the installed Vite 6.4 series and requires Node 22.12+ (within the project's Node 22.x environment). The temporary security branch regenerates the lockfile and runs clean installation, audits, unit tests, app/Storybook builds and E2E before merging. CI rejects high/critical advisories and mismatched lockfiles on main.
+
+Verified security release: [QA run](https://github.com/aliir7/foodism/actions/runs/49097439639) reported 14/14 unit tests, 34/34 browser tests, zero npm audit findings (including development dependencies), and no deprecated packages. The verified lockfile is committed. CI and Vercel now use npm ci; the temporary lockfile-writing job has been removed. See [release QA](docs/RELEASE-QA.md).
