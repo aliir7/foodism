@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="480" viewBox="0 0 640 480">
+<defs><pattern id="blocks" width="76" height="56" patternUnits="userSpaceOnUse"><rect width="76" height="56" fill="white"/><rect x="2" y="2" width="72" height="23" rx="3" fill="#ede8df"/><rect x="2" y="28" width="72" height="25" rx="3" fill="#efe9e2"/></pattern></defs>
+<g transform="rotate(-12 320 240)"><rect x="-100" y="-100" width="840" height="680" fill="url(#blocks)"/>
+<path fill="#cee4c5" d="M78 56h148v110H78zM457 281h73v108h-73zM155 284h67v48h-67z"/>
+<g fill="none" stroke="#fff" stroke-width="16"><path id="roads" d="M0 240H640M320 0V480M0 0Q180 80 96 560M530 0Q430 210 740 360"/></g><use href="#roads" stroke="#f8d895" stroke-width="8" fill="none"/>
+<circle cx="320" cy="240" r="13" fill="#d0e7ce" stroke="#fff" stroke-width="5"/>
+<g font-family="Tahoma,sans-serif" font-size="12" text-anchor="middle" fill="#544e58"><text x="390" y="244">بلوار دریا</text><text x="242" y="197">سعادت‌آباد</text></g></g></svg>

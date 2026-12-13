@@ -3,3 +3,5 @@ dist/
 storybook-static/
 playwright-report/
 test-results/
+
+/public/mockServiceWorker.js
