@@ -9,3 +9,16 @@
 .deal-hero{background:radial-gradient(ellipse at 30% 50%,#922379,transparent 58%),var(--color-brand-purple)}
 .burst{clip-path:polygon(50% 0,60% 8%,74% 3%,79% 16%,94% 19%,92% 34%,100% 44%,94% 55%,99% 70%,85% 77%,82% 91%,67% 90%,56% 100%,45% 94%,31% 99%,24% 86%,10% 83%,11% 70%,0 58%,7% 45%,1% 32%,15% 25%,18% 11%,34% 12%)}
 .ticket{mask:radial-gradient(circle at 0 50%,transparent 9px,black 10px) left/51% 100% no-repeat,radial-gradient(circle at 100% 50%,transparent 9px,black 10px) right/51% 100% no-repeat}
+.dock-tab{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-width:0;height:65px;padding-bottom:7px;white-space:nowrap;font-size:12px;line-height:18px;color:var(--color-brand-ink)}
+.dock-icon{display:grid;place-items:center;position:relative;width:44px;height:44px;border-radius:50%;transition:transform 320ms cubic-bezier(.2,.87,.3,1.35),background-color 170ms,box-shadow 180ms}
+.dock-tab:is([aria-current=page],:focus-visible,:active){font-weight:800;color:var(--color-brand-purple)}
+.dock-tab:is([aria-current=page],:focus-visible,:active) .dock-icon{background:var(--color-brand-yellow);transform:translateY(-15px);box-shadow:0 0 0 5px var(--color-card),0 6px 12px #56105e26}
+.dock-tab:active .dock-icon{transform:translateY(-12px) scale(.93)}
+@media(hover:hover) and (pointer:fine){
+ .dock-tab:hover .dock-icon{background:var(--color-brand-yellow);transform:translateY(-15px);box-shadow:0 0 0 5px var(--color-card),0 6px 12px #56105e26}
+ .mobile-nav:has(.dock-tab:hover) .dock-tab:not(:hover) .dock-icon{transform:none;box-shadow:none;background:transparent}
+}
+@media(prefers-reduced-motion:no-preference){
+ .food-reveal{animation:food-section-in .49s cubic-bezier(.2,.75,.22,1) backwards}
+ @keyframes food-section-in{from{transform:translateY(24px);opacity:.28}to{transform:none;opacity:1}}
+}

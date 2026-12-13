@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { Search, Menu, X } from 'lucide-react';
+import { CurvedSurface } from './shapes';
+import { Search, Menu, X, User } from 'lucide-react';
 import { CartBadge } from './cart-badge';
 import { BrandMark, Wordmark } from './brand';
 export const nav = [
@@ -19,6 +20,14 @@ export function Brand() {
     >
       <Wordmark />
     </Link>
+  );
+}
+export function InnerHeader() {
+  return (
+    <div className="relative isolate z-20 pb-8 lg:pb-12">
+      <CurvedSurface shape="inner" className="text-brand-purple" />
+      <Header />
+    </div>
   );
 }
 export function Header({ light = false }: { light?: boolean } = {}) {
@@ -67,6 +76,13 @@ export function Header({ light = false }: { light?: boolean } = {}) {
           ))}
         </nav>
         <div className="flex shrink-0 items-center gap-2 lg:gap-3">
+          <Link
+            to="/account"
+            aria-label="پروفایل"
+            className="hidden size-11 place-items-center rounded-full bg-white/15 hover:bg-white/25 lg:grid"
+          >
+            <User size={21} />
+          </Link>
           <Link
             to="/menu"
             aria-label="جستجو"
