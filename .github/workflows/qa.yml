@@ -1,5 +1,7 @@
 name: Foodism QA
 on:
+  push:
+    branches: [main]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -9,6 +11,8 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    outputs:
+      generated: ${{ steps.lock.outputs.generated }}
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
@@ -17,16 +21,35 @@ jobs:
         with:
           node-version: '22'
           package-manager-cache: false
-      - name: Install and capture dependency warnings
+      - name: Generate initial lockfile and apply compatible audit fixes
+        id: lock
+        shell: bash
+        run: |
+          set -e
+          if test -f package-lock.json; then
+            echo "generated=false" >> "$GITHUB_OUTPUT"
+          else
+            npm install --package-lock-only --ignore-scripts --no-audit
+            npm audit --json > npm-audit-before.json || true
+            npm audit fix --package-lock-only --ignore-scripts || true
+            echo "generated=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Clean install and capture dependency warnings
         shell: bash
         run: |
           set -o pipefail
-          if test -f package-lock.json; then npm ci 2>&1 | tee npm-install.log; else npm install 2>&1 | tee npm-install.log; fi
+          npm ci 2>&1 | tee npm-install.log
           if grep -i 'npm warn deprecated' npm-install.log; then
             echo '::warning::Deprecated dependencies detected; inspect install log and dependency tree.'
-            npm ls --all > npm-dependency-tree.log 2>&1 || true
             npm explain glob || true
           fi
+          npm ls --all > npm-dependency-tree.log 2>&1 || true
+      - name: Audit production and development dependencies
+        shell: bash
+        run: |
+          npm audit --json > npm-audit.json || true
+          npm audit --omit=dev --json > npm-audit-production.json || true
+          node -e 'for(const p of ["npm-audit.json","npm-audit-production.json"]){const a=require("./"+p);console.log(p,JSON.stringify(a.metadata?.vulnerabilities??a.error??{}));for(const [name,v] of Object.entries(a.vulnerabilities??{}))console.log(name,v.severity,JSON.stringify(v.fixAvailable));if(!a.metadata)process.exitCode=1}'
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
@@ -40,7 +63,35 @@ jobs:
           path: |
             npm-install.log
             npm-dependency-tree.log
+            npm-audit*.json
             package-lock.json
             test-results/
           if-no-files-found: warn
           retention-days: 7
+  publish-initial-lock:
+    needs: verify
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && needs.verify.outputs.generated == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: main
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
+        with:
+          name: foodism-qa
+          path: generated
+      - name: Commit only the tested lockfile
+        shell: bash
+        run: |
+          set -e
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test ! -f package-lock.json
+          cp generated/package-lock.json package-lock.json
+          node -e 'const p=require("./package.json"),l=require("./package-lock.json").packages[""];for(const key of ["dependencies","devDependencies"]){for(const [name,version] of Object.entries(p[key]))if(l[key]?.[name]!==version)throw Error("Manifest mismatch "+name)}if(l.version!==p.version)throw Error("Version mismatch")'
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- package-lock.json
+          git commit -m "chore: commit verified npm lockfile"
+          git push origin HEAD:main
