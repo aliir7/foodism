@@ -30,3 +30,6 @@ The authoring environment cannot resolve registry.npmjs.org; dependency installa
 - A single total-quantity selector drives header and mobile cart badges. Product card add buttons are independent of navigation and show item count.
 - Native React autoplay (5 seconds), manual controls, loop, touch swipes, pause on hover/focus, visibility and reduced motion. Native scroll-snap rail with arrows and swipe; six mock items allow desktop overflow. No new dependencies.
 - Added regression tests and Storybook examples. `cart-model` was compiled with the installed TypeScript compiler and seven direct Node assertions passed; full TS/TSX syntax check passed. Dependency-based build and browser tests remain unverified due to DNS failure.
+
+## v1.1.1-rc.1 — QA & visual polish
+See [candidate QA notes](docs/V1.1.1-QA.md). Release is pending verification.
