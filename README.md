@@ -33,3 +33,6 @@ The authoring environment cannot resolve registry.npmjs.org; dependency installa
 
 ## v1.1.1-rc.1 — QA & visual polish
 See [candidate QA notes](docs/V1.1.1-QA.md). Release is pending verification.
+
+## v1.2.0 — Portfolio experience
+Layered hero crossfade, progress controls, order steps, refined cart and checkout, brand story and designer credit, accessible lightweight toast notifications. Mock-only ordering retained.
