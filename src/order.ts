@@ -1,0 +1,11 @@
+import {products} from './data';
+export const extras=[{id:'cheese',name:'پنیر اضافه',price:45000},{id:'bacon',name:'بیکن',price:79000},{id:'fries',name:'سیب‌زمینی',price:49000}];
+export type Line={slug:string;quantity:number;extras:string[]};
+export type Order={id:string;lines:Line[];total:number;date:string;name:string;address:string;payment:string};
+export const lineKey=(slug:string,ids:string[])=>[slug,...[...new Set(ids)].sort()].join('|');
+export const linePrice=(line:Line)=>((products.find(p=>p.slug===line.slug)?.price??0)+extras.filter(e=>line.extras.includes(e.id)).reduce((s,e)=>s+e.price,0))*line.quantity;
+export const subtotal=(lines:Line[])=>lines.reduce((s,l)=>s+linePrice(l),0);
+export const delivery=(lines:Line[])=>lines.length?40000:0;
+export const total=(lines:Line[])=>subtotal(lines)+delivery(lines);
+export const category=(slug:string)=>(({'classic-burger':'burger','special-hotdog':'hotdog','pepperoni':'pizza','grilled-chicken':'sandwich','double-burger':'burger','popcorn':'snack'} as Record<string,string>)[slug]??'burger');
+export const categories=[['all','همه'],['burger','برگر'],['hotdog','هات‌داگ'],['pizza','پیتزا'],['sandwich','ساندویچ'],['snack','پیش‌غذا']];

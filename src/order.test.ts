@@ -1,0 +1,3 @@
+import {describe,it,expect} from 'vitest';
+import {lineKey,linePrice,subtotal,total,delivery} from './order';
+describe('order pricing',()=>{const line={slug:'classic-burger',quantity:2,extras:['cheese']};it('includes extras for each item',()=>expect(linePrice(line)).toBe(668000));it('adds delivery once',()=>expect(total([line])).toBe(708000));it('empty cart has no shipping',()=>expect(delivery([])).toBe(0));it('normalizes options independently of order',()=>expect(lineKey('a',['b','a','a'])).toBe(lineKey('a',['a','b'])));it('sums multiple lines',()=>expect(subtotal([line,line])).toBe(1336000))});
