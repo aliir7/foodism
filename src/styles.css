@@ -22,3 +22,5 @@
  .food-reveal{animation:food-section-in .49s cubic-bezier(.2,.75,.22,1) backwards}
  @keyframes food-section-in{from{transform:translateY(24px);opacity:.28}to{transform:none;opacity:1}}
 }
+.fries-signature{--size:clamp(6.75rem,31vw,9.5rem);position:absolute;top:-1.5rem;left:1%;width:var(--size);padding-top:calc(var(--size)/2 + .25rem)}
+@media(min-width:64rem){.fries-signature{--size:min(18%,12rem);top:-2.5rem;left:0;padding:0}}
