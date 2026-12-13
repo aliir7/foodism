@@ -1,7 +1,7 @@
 {
   "name": "foodism",
   "private": true,
-  "version": "1.1.0",
+  "version": "1.2.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -31,10 +31,19 @@
     "typescript": "~5.8.0",
     "tailwindcss": "^4.1.0",
     "@tailwindcss/vite": "^4.1.0",
-    "storybook": "^9.0.0",
-    "@storybook/react-vite": "^9.0.0",
-    "@storybook/addon-docs": "^9.0.0",
+    "storybook": "10.6.10",
+    "@storybook/react-vite": "10.6.10",
+    "@storybook/addon-docs": "10.6.10",
     "vitest": "^3.0.0",
     "@playwright/test": "^1.51.0"
+  },
+  "allowScripts": {
+    "esbuild@0.25.12": true,
+    "msw@2.15.0": true
+  },
+  "msw": {
+    "workerDirectory": [
+      "public"
+    ]
   }
 }

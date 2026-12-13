@@ -1,0 +1,10 @@
+import type {Meta,StoryObj} from '@storybook/react-vite';
+import {MemoryRouter} from 'react-router-dom';
+import {Footer} from './footer';
+import {ToastHost,notify} from './toast';
+import {Button} from './ui';
+const meta={title:'Foodism/Polish',component:Footer,parameters:{layout:'fullscreen'},decorators:[Story=><MemoryRouter><div dir="rtl" className="bg-cream p-4"><Story/></div></MemoryRouter>]} satisfies Meta<typeof Footer>;
+export default meta;
+type Story=StoryObj<typeof meta>;
+export const BrandFooter:Story={};
+export const ToastNotifications:Story={render:()=> <div className="flex flex-wrap gap-3"><Button onClick={()=>notify('محصول به سبد اضافه شد')}>اعلان موفق</Button><Button onClick={()=>notify('ثبت سفارش ناموفق بود','error')}>اعلان خطا</Button><Button onClick={()=>notify('محصول از سبد حذف شد','info')}>اعلان اطلاع‌رسانی</Button><ToastHost/></div>};
