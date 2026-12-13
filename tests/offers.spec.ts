@@ -28,7 +28,8 @@ test('contact validates input and identifies simulated delivery', async ({ page 
   await expect(page.getByRole('alert')).toContainText('موبایل');
   await page.getByLabel('نام', { exact: true }).fill('کاربر');
   await page.getByLabel('موبایل', { exact: true }).fill('۰۹۱۲۳۴۵۶۷۸۹');
-  await page.getByLabel('موضوع').selectOption({ label: 'پیشنهاد' });
+  await page.getByRole('combobox', { name: 'موضوع' }).click();
+  await page.getByRole('option', { name: 'پیشنهاد' }).click();
   await page.getByLabel('پیام', { exact: true }).fill('پیام آزمایشی');
   await page.getByRole('button', { name: 'ارسال پیام' }).click();
   await expect(page.locator('form')).toContainText('ارسال نشد');

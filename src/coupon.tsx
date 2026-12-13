@@ -103,7 +103,7 @@ export function Tickets() {
   }, [copied]);
   if (expired) return null;
   return (
-    <section aria-label="کدهای تخفیف" className="my-9 grid gap-5 lg:grid-cols-2">
+    <section aria-label="کدهای تخفیف" className="grid gap-5 lg:grid-cols-2">
       {coupons.map((c) => (
         <article
           key={c.code}

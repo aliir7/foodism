@@ -215,7 +215,7 @@ function Profile() {
           علاقه‌مندی‌ها ({money(favorites.length)})<ArrowLeft size={18} className="ms-auto" />
         </Link>
       </section>
-      <h2 className="mb-4 mt-8 flex items-center gap-2 text-xl font-black">
+      <h2 className="mb-4 section-before flex items-center gap-2 text-xl font-black">
         <ReceiptText />
         سفارش‌های این دستگاه
       </h2>
@@ -246,7 +246,7 @@ export default function Account() {
   return (
     <>
       <InnerHeader />
-      <main className="px-1 py-8 lg:py-14">{/^09\d{2}•••\d{4}$/.test(name) ? <Profile /> : <Login />}</main>
+      <main className="px-1 page-space">{/^09\d{2}•••\d{4}$/.test(name) ? <Profile /> : <Login />}</main>
     </>
   );
 }

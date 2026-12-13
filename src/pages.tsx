@@ -1,7 +1,7 @@
 import { CouponInput, useExpiry } from './coupon';
 import { discount } from './order';
 import { lookup, canCustomize } from './deals';
-import { useState, type ReactNode } from 'react';
+import { lazy, useState, type ReactNode } from 'react';
 import { Link, useNavigate, useParams, useLocation } from 'react-router-dom';
 import { useQuery, useMutation } from '@tanstack/react-query';
 import {
@@ -25,12 +25,14 @@ import { products, money, type Product } from './data';
 import { categories, category, extras, linePrice, subtotal, delivery, total, type Line } from './order';
 import { useCart, useAccount } from './store';
 import { getProducts, createOrder } from './api';
+
 import { InnerHeader } from './header';
 import { Reveal } from './reveal';
 import { NotFound } from './not-found';
 import { Button, ProductCard, FoodImage, Price } from './ui';
 import { CurvedSurface } from './shapes';
 import { notify } from './toast';
+const ChoiceSelect = lazy(() => import('./choice-select').then(module => ({ default: module.ChoiceSelect })));
 export const field = 'w-full rounded-xl border border-brand-purple/10 bg-card p-3';
 const panel = 'rounded-3xl bg-card p-4 shadow-food lg:p-6';
 const linkButton =
@@ -39,8 +41,8 @@ export function Shell({ children, title }: { children: ReactNode; title: string 
   return (
     <>
       <InnerHeader />
-      <main className="mx-auto min-h-[50vh] max-w-5xl px-2 py-6 lg:px-8 lg:py-10">
-        <h1 className="mb-6 text-2xl font-black lg:text-4xl">{title}</h1>
+      <main className="mx-auto min-h-[50vh] max-w-5xl px-2 page-space lg:px-8">
+        <h1 className="mb-6 md:mb-8 text-2xl font-black lg:text-4xl">{title}</h1>
         {children}
       </main>
     </>
@@ -130,14 +132,19 @@ export function MenuPage() {
           ))}
         </nav>
       }
-      <label className="flex items-center gap-2 text-sm">
-        مرتب‌سازی
-        <select value={sort} onChange={(e) => setSort(e.target.value)} className="rounded-xl bg-card p-2">
-          <option value="default">محبوب‌ترین</option>
-          <option value="cheap">ارزان‌ترین</option>
-          <option value="expensive">گران‌ترین</option>
-        </select>
-      </label>
+      <div className="flex items-center gap-3 text-sm">
+        <span>مرتب‌سازی</span>
+        <ChoiceSelect
+          label="مرتب‌سازی"
+          value={sort}
+          onChange={setSort}
+          options={[
+            ['default', 'محبوب‌ترین'],
+            ['cheap', 'ارزان‌ترین'],
+            ['expensive', 'گران‌ترین'],
+          ]}
+        />
+      </div>
       {result.isPending ? (
         <div role="status" className="grid grid-cols-2 gap-3 py-6 lg:grid-cols-4">
           {[1, 2, 3, 4].map((i) => (
@@ -168,7 +175,7 @@ function DetailContent({ slug }: { slug: string }) {
   if (!p) return <NotFound />;
   return (
     <Shell title={p.name}>
-      <div className="grid items-start gap-6 lg:grid-cols-2">
+      <div className="grid items-start gap-[var(--section-gap)] lg:grid-cols-2">
         <div className="relative isolate p-6 pb-12">
           <CurvedSurface shape="hero" />
           <FoodImage product={p} className="mx-auto w-full max-w-sm" />
@@ -236,7 +243,7 @@ function OrderSteps({ current }: { current: 0 | 1 | 2 }) {
   return (
     <ol
       aria-label="مراحل سفارش"
-      className="mb-6 grid grid-cols-3 gap-1 rounded-2xl bg-card p-2 text-center shadow-food"
+      className="section-after grid grid-cols-3 gap-1 rounded-2xl bg-card p-2 text-center shadow-food"
     >
       {['سبد خرید', 'ثبت سفارش', 'تأیید سفارش'].map((label, i) => (
         <li
@@ -328,7 +335,7 @@ export function CartPage() {
           </Link>
         </div>
       ) : (
-        <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_340px]">
+        <div className="grid items-start gap-[var(--section-gap)] lg:grid-cols-[minmax(0,1fr)_340px]">
           <div className="space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <p className="text-sm font-bold">
@@ -439,7 +446,7 @@ export function Checkout() {
             <ArrowRight size={16} /> بازگشت به سبد خرید
           </Link>
           <form
-            className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_340px]"
+            className="grid items-start gap-[var(--section-gap)] lg:grid-cols-[minmax(0,1fr)_340px]"
             onSubmit={(e) => {
               e.preventDefault();
               if (mutation.isPending) return;
@@ -453,7 +460,7 @@ export function Checkout() {
               });
             }}
           >
-            <div className="space-y-4">
+            <div className="section-stack">
               <div className={panel + ' space-y-4'}>
                 <h2 className="flex items-center gap-2 font-black">
                   <MapPin size={22} className="text-brand-purple" /> مشخصات تحویل

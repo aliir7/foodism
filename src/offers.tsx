@@ -179,7 +179,7 @@ export default function Offers() {
     <MotionConfig reducedMotion="user">
       <InnerHeader />
       <main>
-        <section className="deal-hero relative isolate mt-6 rounded-t-3xl lg:mt-10 grid items-center overflow-hidden bg-brand-purple px-4 pt-5 pb-14 text-center text-white md:grid-cols-2 md:px-[6%] lg:pb-20">
+        <section className="deal-hero relative isolate section-before rounded-t-3xl grid items-center overflow-hidden bg-brand-purple px-4 pt-5 pb-14 text-center text-white md:grid-cols-2 md:px-[6%] lg:pb-20">
           <Pizza className="absolute right-[5%] top-8 -z-10 rotate-12 opacity-20" size={62} />
           <CupSoda className="absolute bottom-24 left-[3%] -z-10 -rotate-12 opacity-20" size={70} />
           <Sandwich className="absolute bottom-[18%] right-[8%] -z-10 hidden opacity-20 md:block" size={64} />
@@ -219,40 +219,42 @@ export default function Offers() {
             />
           </svg>
         </section>
-        <div className="mx-auto max-w-6xl py-5 lg:px-6">
-          <h2 className="mb-4 text-center text-2xl font-black text-brand-purple lg:text-4xl">
-            کمبوهای اقتصادی
-          </h2>
-          <div className="flex snap-x snap-mandatory gap-4 overflow-x-auto px-1 pb-4 pt-2 md:grid md:grid-cols-3">
-            {combos.map((d, i) => (
-              <motion.article
-                key={d.slug}
-                initial={reduced ? false : { y: 12, opacity: 0.7 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.32, delay: 0.055 * i }}
-                className="group relative flex w-[78%] max-w-xs shrink-0 snap-center flex-col rounded-[1.6rem] bg-white p-4 text-center shadow-food md:w-auto md:max-w-none"
-              >
-                <span className="absolute left-3 top-4 z-10 -rotate-6 rounded-xl bg-brand-mid px-3 py-1 text-sm font-bold text-white">
-                  {money(d.percent)}٪ تخفیف
-                </span>
-                <img
-                  src={'/assets/' + d.image + '.webp'}
-                  className="mx-auto h-48 w-full object-contain transition-transform duration-300 group-hover:scale-105 lg:h-60"
-                  alt={d.name}
-                />
-                <h3 className="text-xl font-black text-brand-purple lg:text-2xl">{d.name}</h3>
-                <p className="mb-3 mt-1 text-sm leading-6">{d.description}</p>
-                <div className="mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-brand-purple/10 pt-3">
-                  <Pricing deal={d} />
-                  <Buy deal={d} compact />
-                </div>
-                <p className="mt-2 text-start text-xs text-green-800">
-                  <Price amount={d.original - d.price} /> صرفه‌جویی
-                </p>
-              </motion.article>
-            ))}
-          </div>
+        <div className="mx-auto max-w-6xl page-space section-stack lg:px-6">
+          <section>
+            <h2 className="mb-4 text-center text-2xl font-black text-brand-purple lg:text-4xl">
+              کمبوهای اقتصادی
+            </h2>
+            <div className="combo-rail flex snap-x snap-mandatory gap-4 overflow-x-auto px-1 pb-4 pt-2 md:grid md:grid-cols-3">
+              {combos.map((d, i) => (
+                <motion.article
+                  key={d.slug}
+                  initial={reduced ? false : { y: 12, opacity: 0.7 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.32, delay: 0.055 * i }}
+                  className="group relative flex w-[78%] max-w-xs shrink-0 snap-center flex-col rounded-[1.6rem] bg-white p-4 text-center shadow-food md:w-auto md:max-w-none"
+                >
+                  <span className="absolute left-3 top-4 z-10 -rotate-6 rounded-xl bg-brand-mid px-3 py-1 text-sm font-bold text-white">
+                    {money(d.percent)}٪ تخفیف
+                  </span>
+                  <img
+                    src={'/assets/' + d.image + '.webp'}
+                    className="mx-auto h-48 w-full object-contain transition-transform duration-300 group-hover:scale-105 lg:h-60"
+                    alt={d.name}
+                  />
+                  <h3 className="text-xl font-black text-brand-purple lg:text-2xl">{d.name}</h3>
+                  <p className="mb-3 mt-1 text-sm leading-6">{d.description}</p>
+                  <div className="mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-brand-purple/10 pt-3">
+                    <Pricing deal={d} />
+                    <Buy deal={d} compact />
+                  </div>
+                  <p className="mt-2 text-start text-xs text-green-800">
+                    <Price amount={d.original - d.price} /> صرفه‌جویی
+                  </p>
+                </motion.article>
+              ))}
+            </div>
+          </section>
           <Tickets />
           <Builder />
         </div>

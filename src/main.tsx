@@ -67,9 +67,7 @@ export function App() {
           <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>
-      <Reveal delay={70}>
-        <Footer />
-      </Reveal>
+      <Footer />
       <nav
         aria-label="ناوبری اصلی موبایل"
         className="mobile-nav fixed inset-x-3 z-30 grid grid-cols-5 rounded-3xl border border-brand-purple/10 bg-card px-1 shadow-xl lg:hidden"

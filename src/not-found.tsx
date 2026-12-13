@@ -5,7 +5,7 @@ export function NotFound() {
   return (
     <>
       <InnerHeader />
-      <main className="mx-auto max-w-3xl px-3 py-10 text-center">
+      <main className="mx-auto max-w-3xl px-3 page-space text-center">
         <div
           aria-hidden="true"
           dir="ltr"
