@@ -1,0 +1,32 @@
+# Foodism · فودیسم
+React 19 / TypeScript / Vite / Tailwind CSS 4 / RTL / Mobile First. A fictional portfolio storefront; no real backend, payments or authentication.
+
+## Run (Node 22 recommended)
+```sh
+npm install
+npm run dev
+npm run storybook
+npm run typecheck
+npm run test
+npx playwright install chromium
+npm run test:e2e
+npm run build
+npm run build-storybook
+```
+`postinstall` generates the official MSW service worker in public. If scripts were disabled, run `npx msw init public --save` manually. Mock API requires localhost or HTTPS. For production, serve dist via HTTPS with SPA fallback; publish storybook-static independently.
+
+## Features
+Home, category routes, menu search and sorting, product customization, persistent cart, checkout, simulated order tracking, favorites, demo profile, order history, offers, contact, about, 404. MSW GET /api/products and POST /api/orders; TanStack Query handles catalog and order mutation. Zustand persists locally. No payment gateway or real user accounts. Do not enter real personal data. Clear site storage to reset demo.
+
+## Design
+Purple/yellow/cream brand, curved SVG sections, responsive cards, mobile bottom navigation. Reference artwork: reference.png and docs/inner-pages-concept.png. Food assets are generated standalone food cutouts with transparent backgrounds; see v1.1.0 notes. Typography uses system fallback, not Dastkhat. Storybook covers foundations, cards, buttons, shapes, brand, banner, quantity and order summary.
+
+## Verification
+The authoring environment cannot resolve registry.npmjs.org; dependency installation, type checking with dependencies, actual browser rendering, production build and Storybook build have not been verified. Tests are supplied for local execution. Visual tests capture full-page screenshots at 7 widths; no approved pixel baseline exists yet. Review output in test-results. See docs/QA.md.
+
+## v1.1.0 — Visual refinement
+- Six newly generated isolated food photos with real alpha, 512×512 WebP canvases. No screenshot slices in the live UI. The source sheet is 1536×1024, so these are not native 800px/1600px individual photos.
+- SVG paths for hero, banner, footer and inner-page header; mobile/desktop variants. Decorative paths clipped to the SVG banner.
+- A single total-quantity selector drives header and mobile cart badges. Product card add buttons are independent of navigation and show item count.
+- Native React autoplay (5 seconds), manual controls, loop, touch swipes, pause on hover/focus, visibility and reduced motion. Native scroll-snap rail with arrows and swipe; six mock items allow desktop overflow. No new dependencies.
+- Added regression tests and Storybook examples. `cart-model` was compiled with the installed TypeScript compiler and seven direct Node assertions passed; full TS/TSX syntax check passed. Dependency-based build and browser tests remain unverified due to DNS failure.

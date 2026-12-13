@@ -1,0 +1,1 @@
+{"framework":"vite","rewrites":[{"source":"/((?!assets/|mockServiceWorker.js|api/).*)","destination":"/index.html"}]}

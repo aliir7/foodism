@@ -1,0 +1,10 @@
+import {create} from 'zustand';
+import {persist} from 'zustand/middleware';
+import {type Line,type Order} from './order';
+import {addLine,removeLine,countItems,countProduct} from './cart-model';
+type Cart={lines:Record<string,Line>;add:(slug:string,quantity?:number,extras?:string[])=>void;remove:(key:string)=>void;drop:(key:string)=>void;clear:()=>void};
+export const useCart=create<Cart>()(persist(set=>({lines:{},add:(slug,quantity=1,extras=[])=>set(s=>({lines:addLine(s.lines,slug,quantity,extras)})),remove:key=>set(s=>({lines:removeLine(s.lines,key)})),drop:key=>set(s=>({lines:removeLine(s.lines,key,true)})),clear:()=>set({lines:{}})}),{name:'foodism-cart-v3'}));
+export const useCartCount=()=>useCart(s=>countItems(s.lines));
+export const useProductCount=(slug:string)=>useCart(s=>countProduct(s.lines,slug));
+type Account={favorites:string[];orders:Order[];name:string;toggle:(slug:string)=>void;saveOrder:(order:Order)=>void;signIn:(name:string)=>void};
+export const useAccount=create<Account>()(persist(set=>({favorites:[],orders:[],name:'',toggle:slug=>set(s=>({favorites:s.favorites.includes(slug)?s.favorites.filter(x=>x!==slug):[...s.favorites,slug]})),saveOrder:order=>set(s=>({orders:[order,...s.orders]})),signIn:name=>set({name})}),{name:'foodism-account'}));
