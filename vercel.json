@@ -1,1 +1,9 @@
-{"framework":"vite","rewrites":[{"source":"/((?!assets/|mockServiceWorker.js|api/).*)","destination":"/index.html"}]}
+{
+  "framework": "vite",
+  "rewrites": [
+    {
+      "source": "/((?!assets/|fonts/|mockServiceWorker.js|api/).*)",
+      "destination": "/index.html"
+    }
+  ]
+}
