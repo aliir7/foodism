@@ -34,7 +34,7 @@ import { CurvedSurface } from './shapes';
 import { notify } from './toast';
 const ChoiceSelect = lazy(() => import('./choice-select').then(module => ({ default: module.ChoiceSelect })));
 export const field = 'w-full rounded-xl border border-brand-purple/10 bg-card p-3';
-const panel = 'rounded-3xl bg-card p-4 shadow-food lg:p-6';
+const panel = 'rounded-3xl bg-card card-pad shadow-food';
 const linkButton =
   'inline-flex items-center justify-center gap-2 rounded-full bg-brand-yellow px-5 py-3 font-bold';
 export function Shell({ children, title }: { children: ReactNode; title: string }) {
@@ -42,7 +42,7 @@ export function Shell({ children, title }: { children: ReactNode; title: string 
     <>
       <InnerHeader />
       <main className="mx-auto min-h-[50vh] max-w-5xl px-2 page-space lg:px-8">
-        <h1 className="mb-6 md:mb-8 text-2xl font-black lg:text-4xl">{title}</h1>
+        <h1 className="mb-6 lg:mb-8 text-2xl font-black lg:text-4xl">{title}</h1>
         {children}
       </main>
     </>
@@ -84,7 +84,7 @@ function Cards({ items }: { items: Product[] }) {
   const navigate = useNavigate();
   const add = useCart((s) => s.add);
   return items.length ? (
-    <div className="grid grid-cols-2 gap-3 pt-4 md:grid-cols-3 lg:grid-cols-4 lg:gap-5">
+    <div className="grid grid-cols-2 card-gap md:grid-cols-3 lg:grid-cols-4">
       {items.map((p, i) => (
         <Reveal key={p.slug} className="min-w-0 flex" delay={(i % 4) * 55}>
           <ProductCard product={p} onAdd={() => add(p.slug)} onOpen={() => navigate('/product/' + p.slug)} />
@@ -118,7 +118,7 @@ export function MenuPage() {
         />
       </label>
       {
-        <nav aria-label="دسته‌بندی غذاها" className="my-4 flex flex-wrap gap-2">
+        <nav aria-label="دسته‌بندی غذاها" className="my-6 md:my-8 flex flex-wrap gap-2">
           {categories.map(([id, label]) => (
             <Link
               key={id}
@@ -132,7 +132,7 @@ export function MenuPage() {
           ))}
         </nav>
       }
-      <div className="flex items-center gap-3 text-sm">
+      <div className="mb-6 md:mb-8 flex items-center gap-3 text-sm">
         <span>مرتب‌سازی</span>
         <ChoiceSelect
           label="مرتب‌سازی"
@@ -336,7 +336,7 @@ export function CartPage() {
         </div>
       ) : (
         <div className="grid items-start gap-[var(--section-gap)] lg:grid-cols-[minmax(0,1fr)_340px]">
-          <div className="space-y-3">
+          <div className="grid card-gap">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <p className="text-sm font-bold">
                 {money(items.reduce((sum, [, l]) => sum + l.quantity, 0))} عدد غذا در سبد
@@ -594,33 +594,6 @@ export function Success() {
           بازگشت به خانه
         </Link>
       </div>
-    </Shell>
-  );
-}
-export function Tracking() {
-  const { id } = useParams();
-  const order = useAccount((s) => s.orders.find((o) => o.id === id));
-  return (
-    <Shell title="پیگیری سفارش">
-      {order ? (
-        <div className={panel}>
-          <p dir="ltr">{order.id}</p>
-          <p className="my-3 font-bold">
-            مبلغ: <Price amount={order.total} />
-          </p>
-          <ol className="space-y-4">
-            {['سفارش ثبت شد', 'در حال آماده‌سازی', 'ارسال سفارش', 'تحویل'].map((x, i) => (
-              <li key={x} className={'flex items-center gap-3 ' + (i === 0 ? 'font-bold' : 'opacity-50')}>
-                <span className="rounded-full bg-brand-yellow px-3 py-1">{money(i + 1)}</span>
-                {x}
-              </li>
-            ))}
-          </ol>
-          <p className="mt-4 text-sm">وضعیت نمایشی است و ارسال واقعی وجود ندارد.</p>
-        </div>
-      ) : (
-        <p>سفارش پیدا نشد.</p>
-      )}
     </Shell>
   );
 }

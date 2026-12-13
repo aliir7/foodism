@@ -103,11 +103,11 @@ export function Tickets() {
   }, [copied]);
   if (expired) return null;
   return (
-    <section aria-label="کدهای تخفیف" className="grid gap-5 lg:grid-cols-2">
+    <section aria-label="کدهای تخفیف" className="grid card-gap lg:grid-cols-2">
       {coupons.map((c) => (
         <article
           key={c.code}
-          className="ticket flex flex-wrap items-center justify-between gap-2 rounded-2xl border-2 border-dashed border-brand-mid bg-white p-5"
+          className="ticket flex flex-wrap items-center justify-between gap-2 rounded-2xl border-2 border-dashed border-brand-mid bg-white card-pad"
         >
           <div className="flex-1 basis-40">
             <strong>{c.rule}</strong>

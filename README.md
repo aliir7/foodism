@@ -58,3 +58,9 @@ Verified security release: [QA run](https://github.com/aliir7/foodism/actions/ru
 - The homepage preloads the first hero image and the mock API worker starts on demand. Section reveals respect reduced motion.
 - `/account` and `/auth` share a simulated phone flow. Enter an example 11-digit Iranian mobile number and use the six digits displayed on screen. Codes expire in two minutes and can be reissued after 30 seconds. No SMS, remote authentication or access control is provided. Only a masked phone label persists for the login preview. Orders and favorites remain device-local.
 - Invalid routes, menu categories and products show a branded 404 view inside the SPA.
+
+## v1.5.0 — Offers, notifications and order tracking
+
+- The RTL carousel shares controls between the homepage and Offers. Combos show one, two or three cards depending on available width. The mobile dock follows the active route. Favorite and cart removal notices include an undo action.
+- The demo clock starts when the mock API creates the order. Preparation starts at 10 seconds, dispatch at 45 seconds and delivery at 90 seconds. Refreshing the page resumes from the saved timestamp. The route is a local illustration with no geolocation or courier service.
+- New receipts preserve line amounts, shipping and the applied discount. Reordering adds the same items and extras to the current cart at current menu prices, without reapplying a previous coupon.

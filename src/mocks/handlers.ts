@@ -1,8 +1,7 @@
 import { lookup, canCustomize } from '../deals';
-import { discount } from '../order';
 import { http, HttpResponse, delay } from 'msw';
 import { products } from '../data';
-import { total, type Order, type Line, extras } from '../order';
+import { type Order, type Line, extras, discount, linePrice, delivery } from '../order';
 export const handlers = [
   http.post('/api/contact', async () => {
     await delay(400);
@@ -39,12 +38,15 @@ export const handlers = [
       )
     )
       return HttpResponse.json({ message: 'اطلاعات سفارش نامعتبر است' }, { status: 400 });
-    if (body.coupon && !discount(body.lines, body.coupon))
-      return HttpResponse.json({ message: 'کد نامعتبر است' }, { status: 400 });
+    const saved = discount(body.lines, body.coupon ?? '');
+    if (body.coupon && !saved) return HttpResponse.json({ message: 'کد نامعتبر است' }, { status: 400 });
+    const amounts = body.lines.map(linePrice);
+    const fee = delivery(body.lines);
     const order: Order = {
       ...body,
       id: 'FD-' + crypto.randomUUID().slice(0, 8).toUpperCase(),
-      total: total(body.lines, body.coupon),
+      receipt: { amounts, delivery: fee, discount: saved },
+      total: amounts.reduce((sum, amount) => sum + amount, 0) + fee - saved,
       date: new Date().toISOString(),
     };
     return HttpResponse.json(order, { status: 201 });

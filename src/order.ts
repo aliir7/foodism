@@ -14,6 +14,7 @@ export type Order = {
   address: string;
   payment: string;
   coupon?: string;
+  receipt?: { amounts: number[]; delivery: number; discount: number };
 };
 export const lineKey = (slug: string, ids: string[]) => [slug, ...[...new Set(ids)].sort()].join('|');
 export const linePrice = (line: Line) =>
