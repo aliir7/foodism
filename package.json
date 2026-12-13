@@ -1,7 +1,7 @@
 {
   "name": "foodism",
   "private": true,
-  "version": "1.2.0",
+  "version": "1.2.1",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -39,11 +39,21 @@
   },
   "allowScripts": {
     "esbuild@0.25.12": true,
-    "msw@2.15.0": true
+    "esbuild@0.28.2": true,
+    "msw@2.15.0": true,
+    "fsevents@2.3.3": true
   },
   "msw": {
     "workerDirectory": [
       "public"
     ]
+  },
+  "engines": {
+    "node": "22.x"
+  },
+  "overrides": {
+    "@storybook/react-vite": {
+      "@joshwooding/vite-plugin-react-docgen-typescript": "0.9.1"
+    }
   }
 }

@@ -36,3 +36,6 @@ See [candidate QA notes](docs/V1.1.1-QA.md). Release is pending verification.
 
 ## v1.2.0 — Portfolio experience
 Layered hero crossfade, progress controls, order steps, refined cart and checkout, brand story and designer credit, accessible lightweight toast notifications. Mock-only ordering retained.
+
+## v1.2.1 — Release stabilization
+QA selectors scoped to the hero, synchronized slide timer and progress, swipe axis filtering, Docgen 0.9.1 scoped override (replaces glob with tinyglobby), Node 22, clean-install workflow, audit reports, and visual journey snapshots. CI generates the initial lockfile and publishes only that file after all tests pass, only for the unchanged main commit. Subsequent installs use npm ci. npm audit fix is non-forced; unresolved advisories require review.
