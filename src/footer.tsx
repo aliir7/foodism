@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowUp, Code2, Pizza, Sandwich, IceCreamCone } from 'lucide-react';
+import { ArrowUp, Code2, Pizza, Sandwich, IceCreamCone, CupSoda, Drumstick, Croissant } from 'lucide-react';
 import { BrandMark } from './brand';
 import { nav } from './header';
 import { BranchInfo } from './branch';
@@ -35,7 +35,18 @@ export function Footer() {
           مشاهده منو
         </Link>
       </div>
-      <div className="grid gap-6 border-y border-white/20 py-7 md:grid-cols-3 md:divide-x md:divide-white/20">
+      <div className="relative grid gap-6 py-7 md:grid-cols-3">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 text-white/15">
+          <CupSoda
+            size={48}
+            className="absolute left-[8%] top-[29%] -rotate-12 md:left-auto md:right-[23%] md:top-[40%]"
+          />
+          <Drumstick
+            size={46}
+            className="absolute bottom-[13%] left-[7%] rotate-12 md:left-[39%] md:bottom-[17%]"
+          />
+          <Croissant size={42} className="absolute left-[2%] top-[6%] hidden -rotate-12 lg:block" />
+        </div>
         <div className="flex items-center justify-between gap-2 md:block">
           <Link to="/" className="inline-flex items-center gap-1 text-2xl font-black lg:text-4xl">
             <BrandMark className="size-11 lg:size-16" />
@@ -64,7 +75,7 @@ export function Footer() {
       </div>
       <div className="mt-4 flex flex-wrap items-center justify-between gap-3 text-xs">
         <p>تمامی حقوق برای فودیسم محفوظ است.</p>
-        <a href="https://github.com/aliir7" className="inline-flex items-center gap-2">
+        <a href="https://www.alirezaeii.ir/fa" className="inline-flex items-center gap-2">
           <Code2 className="text-brand-yellow" />
           طراحی و توسعه <strong>علی رضایی</strong>
         </a>

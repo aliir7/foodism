@@ -51,3 +51,10 @@ Verified security release: [QA run](https://github.com/aliir7/foodism/actions/ru
 - One code per order. FOOD15 takes 15% off eligible standalone items from 300,000 tomans. DUO20 takes an additional 20% off the discounted duo meal. Delivery is excluded. See `src/order.ts` for the campaign cutoff (Tehran time).
 - Configure the sample branch in `src/branch.tsx` before using real contact details. Leave tel and instagramUrl empty for inactive destinations. The map uses Leaflet with OpenStreetMap tiles and a labeled schematic if tiles are unavailable. Contact requests are simulated locally by MSW and are not delivered.
 - Offers and Contact load separately. Motion respects reduced motion preferences. The home page and checkout do not load Leaflet or Motion on first visit.
+
+## v1.4.0 — Mobile navigation and account preview
+
+- The hosting project's Node setting controls production builds. Verified locally on Node 26. CI also checks compatibility with Node 22.
+- The homepage preloads the first hero image and the mock API worker starts on demand. Section reveals respect reduced motion.
+- `/account` and `/auth` share a simulated phone flow. Enter an example 11-digit Iranian mobile number and use the six digits displayed on screen. Codes expire in two minutes and can be reissued after 30 seconds. No SMS, remote authentication or access control is provided. Only a masked phone label persists for the login preview. Orders and favorites remain device-local.
+- Invalid routes, menu categories and products show a branded 404 view inside the SPA.

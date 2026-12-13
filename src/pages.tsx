@@ -25,7 +25,9 @@ import { products, money, type Product } from './data';
 import { categories, category, extras, linePrice, subtotal, delivery, total, type Line } from './order';
 import { useCart, useAccount } from './store';
 import { getProducts, createOrder } from './api';
-import { Header } from './header';
+import { InnerHeader } from './header';
+import { Reveal } from './reveal';
+import { NotFound } from './not-found';
 import { Button, ProductCard, FoodImage, Price } from './ui';
 import { CurvedSurface } from './shapes';
 import { notify } from './toast';
@@ -36,10 +38,7 @@ const linkButton =
 export function Shell({ children, title }: { children: ReactNode; title: string }) {
   return (
     <>
-      <div className="relative isolate pb-8 lg:pb-12">
-        <CurvedSurface shape="inner" className="text-brand-purple" />
-        <Header />
-      </div>
+      <InnerHeader />
       <main className="mx-auto min-h-[50vh] max-w-5xl px-2 py-6 lg:px-8 lg:py-10">
         <h1 className="mb-6 text-2xl font-black lg:text-4xl">{title}</h1>
         {children}
@@ -84,13 +83,10 @@ function Cards({ items }: { items: Product[] }) {
   const add = useCart((s) => s.add);
   return items.length ? (
     <div className="grid grid-cols-2 gap-3 pt-4 md:grid-cols-3 lg:grid-cols-4 lg:gap-5">
-      {items.map((p) => (
-        <ProductCard
-          key={p.slug}
-          product={p}
-          onAdd={() => add(p.slug)}
-          onOpen={() => navigate('/product/' + p.slug)}
-        />
+      {items.map((p, i) => (
+        <Reveal key={p.slug} className="min-w-0 flex" delay={(i % 4) * 55}>
+          <ProductCard product={p} onAdd={() => add(p.slug)} onOpen={() => navigate('/product/' + p.slug)} />
+        </Reveal>
       ))}
     </div>
   ) : (
@@ -105,6 +101,7 @@ export function MenuPage() {
   const items = (result.data ?? []).filter(
     (p) => (current === 'all' || category(p.slug) === current) && p.name.includes(query.trim()),
   );
+  if (!categories.some(([id]) => id === current)) return <NotFound />;
   if (sort === 'cheap') items.sort((a, b) => a.price - b.price);
   if (sort === 'expensive') items.sort((a, b) => b.price - a.price);
   return (
@@ -168,7 +165,7 @@ function DetailContent({ slug }: { slug: string }) {
   const add = useCart((s) => s.add);
   const favorite = useAccount((s) => s.favorites.includes(slug));
   const toggle = useAccount((s) => s.toggle);
-  if (!p) return <Info title="محصول پیدا نشد" body="از منوی غذاها انتخاب کنید." />;
+  if (!p) return <NotFound />;
   return (
     <Shell title={p.name}>
       <div className="grid items-start gap-6 lg:grid-cols-2">
@@ -625,68 +622,6 @@ export function Favorites() {
   return (
     <Shell title="علاقه‌مندی‌ها">
       <Cards items={products.filter((p) => favorites.includes(p.slug))} />
-    </Shell>
-  );
-}
-export function Account() {
-  const { name, signIn, orders } = useAccount();
-  return (
-    <Shell title="حساب کاربری">
-      {name ? (
-        <div className={panel}>
-          <h2 className="font-bold">سلام {name}</h2>
-          <button className="my-3 underline" onClick={() => signIn('')}>
-            خروج از حساب نمایشی
-          </button>
-        </div>
-      ) : (
-        <form
-          className={panel + ' max-w-md'}
-          onSubmit={(e) => {
-            e.preventDefault();
-            signIn(String(new FormData(e.currentTarget).get('name')).trim());
-          }}
-        >
-          <label>
-            نام نمایشی
-            <input name="name" required className={field + ' my-3'} />
-          </label>
-          <Button type="submit">ورود آزمایشی</Button>
-          <p className="mt-3 text-sm">بدون احراز هویت واقعی</p>
-        </form>
-      )}
-      <Link className={linkButton + ' my-4'} to="/favorites">
-        علاقه‌مندی‌ها
-      </Link>
-      <h2 className="mb-3 text-xl font-black">تاریخچه سفارش‌ها</h2>
-      {orders.length ? (
-        orders.map((o) => (
-          <Link
-            key={o.id}
-            to={'/order/' + o.id}
-            className={panel + ' mb-3 flex flex-wrap justify-between gap-2'}
-          >
-            <span dir="ltr">{o.id}</span>
-            <span>
-              <Price amount={o.total} />
-            </span>
-          </Link>
-        ))
-      ) : (
-        <p>هنوز سفارشی ندارید.</p>
-      )}
-    </Shell>
-  );
-}
-export function Info({ title, body }: { title: string; body: string }) {
-  return (
-    <Shell title={title}>
-      <div className={panel}>
-        <p>{body}</p>
-        <Link className={linkButton + ' mt-5'} to="/menu">
-          منوی غذاها
-        </Link>
-      </div>
     </Shell>
   );
 }

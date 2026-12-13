@@ -7,7 +7,9 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { branch, BranchInfo } from './branch';
-import { Header } from './header';
+import { InnerHeader } from './header';
+import { ensureMocks } from './mock-ready';
+import { Reveal } from './reveal';
 import { BrandMark } from './brand';
 const { lat, lng } = branch;
 const routes = [
@@ -118,6 +120,7 @@ export function ContactForm() {
       onChange={() => set('')}
       onSubmit={handleSubmit(async (data) => {
         try {
+          await ensureMocks();
           const r = await fetch('/api/contact', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -192,9 +195,7 @@ export default function Contact() {
   const open = hour >= branch.opens && hour < branch.closes;
   return (
     <>
-      <div className="relative rounded-3xl bg-white shadow-food">
-        <Header light />
-      </div>
+      <InnerHeader />
       <main className="mx-auto max-w-6xl px-2 py-8 lg:px-6 lg:py-14">
         <div className="grid items-center gap-5 md:grid-cols-[2fr_3fr] lg:gap-16">
           <div>
@@ -213,7 +214,9 @@ export default function Contact() {
           </div>
           <MapView />
         </div>
-        <ContactForm />
+        <Reveal delay={90}>
+          <ContactForm />
+        </Reveal>
       </main>
     </>
   );
