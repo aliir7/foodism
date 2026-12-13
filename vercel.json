@@ -6,5 +6,5 @@
       "destination": "/index.html"
     }
   ],
-  "installCommand": "if [ -f package-lock.json ]; then npm ci; else npm install; fi"
+  "installCommand": "npm ci"
 }
