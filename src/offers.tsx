@@ -12,7 +12,7 @@ import {
   Sandwich,
 } from 'lucide-react';
 import { food, steps, custom, featured, combos, type Deal } from './deals';
-import { Header } from './header';
+import { InnerHeader } from './header';
 import { money } from './data';
 import { Price } from './ui';
 import { useCart } from './store';
@@ -177,11 +177,9 @@ export default function Offers() {
   const reduced = useReducedMotion();
   return (
     <MotionConfig reducedMotion="user">
-      <div className="relative rounded-t-3xl bg-white">
-        <Header light />
-      </div>
+      <InnerHeader />
       <main>
-        <section className="deal-hero relative isolate grid items-center overflow-hidden bg-brand-purple px-4 pt-5 pb-14 text-center text-white md:grid-cols-2 md:px-[6%] lg:pb-20">
+        <section className="deal-hero relative isolate mt-6 rounded-t-3xl lg:mt-10 grid items-center overflow-hidden bg-brand-purple px-4 pt-5 pb-14 text-center text-white md:grid-cols-2 md:px-[6%] lg:pb-20">
           <Pizza className="absolute right-[5%] top-8 -z-10 rotate-12 opacity-20" size={62} />
           <CupSoda className="absolute bottom-24 left-[3%] -z-10 -rotate-12 opacity-20" size={70} />
           <Sandwich className="absolute bottom-[18%] right-[8%] -z-10 hidden opacity-20 md:block" size={64} />
