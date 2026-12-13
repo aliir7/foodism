@@ -1,3 +1,4 @@
+import { notify } from './toast';
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
@@ -76,6 +77,7 @@ function Login() {
             input.current?.select();
             return;
           }
+          notify('با موفقیت وارد شدی');
           signIn(mobile.slice(0, 4) + '•••' + mobile.slice(-4));
         }}
       >
@@ -191,7 +193,7 @@ function Profile() {
   const { name, signIn, orders, favorites } = useAccount();
   return (
     <div className="hero-slide mx-auto max-w-2xl">
-      <section className="rounded-3xl bg-card p-5 shadow-food">
+      <section className="rounded-3xl bg-card card-pad shadow-food">
         <div className="flex flex-wrap items-center gap-3">
           <span className="grid size-12 place-items-center rounded-full bg-brand-yellow">
             <UserRound />
@@ -210,19 +212,22 @@ function Profile() {
             خروج
           </button>
         </div>
-        <Link className="mt-5 flex items-center gap-2 rounded-2xl bg-cream p-4 font-bold" to="/favorites">
+        <Link
+          className="mt-6 md:mt-8 flex items-center gap-2 rounded-2xl bg-cream p-4 font-bold"
+          to="/favorites"
+        >
           <Heart size={20} />
           علاقه‌مندی‌ها ({money(favorites.length)})<ArrowLeft size={18} className="ms-auto" />
         </Link>
       </section>
-      <h2 className="mb-4 section-before flex items-center gap-2 text-xl font-black">
+      <h2 className="mb-6 lg:mb-8 section-before flex items-center gap-2 text-xl font-black">
         <ReceiptText />
         سفارش‌های این دستگاه
       </h2>
       {orders.length ? (
         orders.map((o) => (
           <Link
-            className="mb-3 flex flex-wrap justify-between gap-2 rounded-2xl bg-white p-4"
+            className="mb-4 md:mb-5 lg:mb-6 flex flex-wrap justify-between gap-2 rounded-2xl bg-white p-4"
             key={o.id}
             to={'/order/' + o.id}
           >

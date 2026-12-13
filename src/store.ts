@@ -14,8 +14,23 @@ type Cart = {
   add: (slug: string, quantity?: number, extras?: string[]) => void;
   remove: (key: string) => void;
   drop: (key: string) => void;
+  repeat: (items: Line[]) => void;
   clear: () => void;
 };
+function removeCartItem(key: string, all = false) {
+  const { lines, coupon } = useCart.getState();
+  const line = lines[key];
+  if (!line) return;
+  const remaining = removeLine(lines, key, all);
+  useCart.setState(afterRemoval(remaining));
+  if (remaining[key]) return;
+  notify('محصول از سبد حذف شد', 'info', () => {
+    useCart.setState((current) => ({
+      lines: addLine(current.lines, line.slug, line.quantity, line.extras),
+      coupon: current.coupon || (Object.keys(current.lines).length ? '' : coupon),
+    }));
+  });
+}
 export const useCart = create<Cart>()(
   persist(
     (set) => ({
@@ -32,12 +47,19 @@ export const useCart = create<Cart>()(
         set({ lines: after });
         notify((lookup(slug)?.name ?? 'محصول') + ' به سبد اضافه شد');
       },
-      remove: (key) => set((s) => afterRemoval(removeLine(s.lines, key))),
-      drop: (key) => {
+      remove: (key) => removeCartItem(key),
+      drop: (key) => removeCartItem(key, true),
+      repeat: (items) => {
         const before = useCart.getState().lines;
-        if (!before[key]) return;
-        set(afterRemoval(removeLine(before, key, true)));
-        notify('محصول از سبد حذف شد', 'info');
+        const lines = items.reduce(
+          (cart, line) => addLine(cart, line.slug, line.quantity, line.extras),
+          before,
+        );
+        const requested = items.reduce((sum, line) => sum + line.quantity, 0);
+        const added = countItems(lines) - countItems(before);
+        set({ lines });
+        if (added === requested) notify('اقلام سفارش به سبد اضافه شدند');
+        else notify(added ? 'بخشی از سفارش به سبد اضافه شد' : 'افزودن اقلام این سفارش ممکن نیست', 'info');
       },
       clear: () => set({ lines: {}, coupon: '' }),
     }),
@@ -60,12 +82,20 @@ export const useAccount = create<Account>()(
       favorites: [],
       orders: [],
       name: '',
-      toggle: (slug) =>
-        set((s) => ({
-          favorites: s.favorites.includes(slug)
-            ? s.favorites.filter((x) => x !== slug)
-            : [...s.favorites, slug],
-        })),
+      toggle: (slug) => {
+        const { favorites } = useAccount.getState();
+        const removed = favorites.includes(slug);
+        set({ favorites: removed ? favorites.filter((x) => x !== slug) : [...favorites, slug] });
+        const undo = () =>
+          set((s) => (s.favorites.includes(slug) ? s : { favorites: [...s.favorites, slug] }));
+        notify(
+          (lookup(slug)?.name ?? 'محصول') +
+            (removed ? ' از علاقه‌مندی‌ها حذف شد' : ' به علاقه‌مندی‌ها اضافه شد'),
+          'favorite',
+          removed ? undo : undefined,
+          'favorite-' + slug,
+        );
+      },
       saveOrder: (order) => set((s) => ({ orders: [order, ...s.orders] })),
       signIn: (name) => set({ name }),
     }),

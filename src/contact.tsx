@@ -24,6 +24,7 @@ function MapView() {
   const [pin] = useState(() => document.createElement('div'));
   useEffect(() => {
     const map = L.map(ref.current!, { scrollWheelZoom: false }).setView([lat, lng], 16);
+    map.attributionControl.setPrefix(false);
     const tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
       attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
     });
@@ -117,7 +118,7 @@ export function ContactForm() {
   const input = 'min-h-12 w-full min-w-0 rounded-xl border border-brand-purple/20 bg-white px-3 text-sm';
   return (
     <form
-      className="rounded-3xl bg-card p-5 shadow-food"
+      className="rounded-3xl bg-card card-pad shadow-food"
       noValidate
       onChange={() => set('')}
       onSubmit={handleSubmit(async (data) => {
@@ -137,8 +138,10 @@ export function ContactForm() {
       })}
     >
       <h2 className="text-xl font-black">خوشحال می‌شیم نظرت رو بدونیم</h2>
-      <p className="my-3 text-xs">ارسال پیام شبیه‌سازی می‌شود. از مشخصات نمونه استفاده کنید.</p>
-      <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_1.7fr_auto]">
+      <p className="mt-2 mb-6 text-xs leading-6 lg:mt-3 lg:mb-8">
+        ارسال پیام شبیه‌سازی می‌شود. از مشخصات نمونه استفاده کنید.
+      </p>
+      <div className="grid card-gap md:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_1.7fr_auto]">
         <input aria-label="نام" placeholder="نام" {...register('name')} className={input} />
         <input
           aria-label="موبایل"
@@ -216,12 +219,12 @@ export default function Contact() {
     <>
       <InnerHeader />
       <main className="mx-auto max-w-6xl px-2 page-space section-stack lg:px-6">
-        <div className="grid items-center gap-5 md:grid-cols-[2fr_3fr] lg:gap-16">
+        <div className="grid items-center gap-6 md:gap-8 md:grid-cols-[2fr_3fr] lg:gap-16">
           <div>
             <h1 className="text-3xl font-black text-brand-purple lg:text-5xl">تماس با فودیسم</h1>
             <p
               className={
-                'my-3 inline-flex items-center gap-2 text-sm font-bold ' +
+                'my-6 lg:my-8 inline-flex items-center gap-2 text-sm font-bold ' +
                 (open ? 'text-green-800' : 'text-red-800')
               }
             >

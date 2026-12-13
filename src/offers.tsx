@@ -1,3 +1,4 @@
+import { ProductCarousel } from './product-rail';
 import { useState } from 'react';
 import { motion, AnimatePresence, MotionConfig, useReducedMotion } from 'motion/react';
 import {
@@ -78,12 +79,12 @@ export function Builder() {
   return (
     <section
       id="builder"
-      className="grid scroll-mt-4 gap-5 rounded-[2rem] bg-white p-4 shadow-food lg:grid-cols-[1.4fr_1fr] lg:p-8"
+      className="grid scroll-mt-4 gap-6 md:gap-8 rounded-[2rem] bg-white card-pad shadow-food lg:grid-cols-[1.4fr_1fr]"
     >
       <div className="min-w-0">
         <h2 className="text-2xl font-black text-brand-purple lg:text-3xl">کمبوی خودتو بساز!</h2>
-        <p className="mt-2 text-sm">سه انتخاب، ۱۰٪ تخفیف روی کل ترکیب</p>
-        <div className="my-5 flex gap-1">
+        <p className="mt-2 text-sm leading-7 lg:mt-3">سه انتخاب، ۱۰٪ تخفیف روی کل ترکیب</p>
+        <div className="my-6 md:my-8 flex gap-1">
           {steps.map((s, i) => (
             <button
               key={s.label}
@@ -178,8 +179,8 @@ export default function Offers() {
   return (
     <MotionConfig reducedMotion="user">
       <InnerHeader />
-      <main>
-        <section className="deal-hero relative isolate section-before rounded-t-3xl grid items-center overflow-hidden bg-brand-purple px-4 pt-5 pb-14 text-center text-white md:grid-cols-2 md:px-[6%] lg:pb-20">
+      <main className="page-space">
+        <section className="deal-hero relative isolate rounded-t-3xl grid items-center overflow-hidden bg-brand-purple px-4 pt-5 pb-14 text-center text-white md:grid-cols-2 md:px-[6%] lg:pb-20">
           <Pizza className="absolute right-[5%] top-8 -z-10 rotate-12 opacity-20" size={62} />
           <CupSoda className="absolute bottom-24 left-[3%] -z-10 -rotate-12 opacity-20" size={70} />
           <Sandwich className="absolute bottom-[18%] right-[8%] -z-10 hidden opacity-20 md:block" size={64} />
@@ -188,7 +189,7 @@ export default function Offers() {
             <h2 className="my-2 text-[clamp(2rem,5.4vw,5rem)] font-black leading-snug text-brand-yellow">
               {featured.name}
             </h2>
-            <p className="mb-4 text-sm lg:text-lg">{featured.description}</p>
+            <p className="mb-6 text-sm leading-7 lg:text-lg">{featured.description}</p>
             <div className="flex flex-wrap items-center justify-center gap-4">
               <Pricing deal={featured} />
               <Buy deal={featured} />
@@ -219,42 +220,37 @@ export default function Offers() {
             />
           </svg>
         </section>
-        <div className="mx-auto max-w-6xl page-space section-stack lg:px-6">
-          <section>
-            <h2 className="mb-4 text-center text-2xl font-black text-brand-purple lg:text-4xl">
-              کمبوهای اقتصادی
-            </h2>
-            <div className="combo-rail flex snap-x snap-mandatory gap-4 overflow-x-auto px-1 pb-4 pt-2 md:grid md:grid-cols-3">
-              {combos.map((d, i) => (
-                <motion.article
-                  key={d.slug}
-                  initial={reduced ? false : { y: 12, opacity: 0.7 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.32, delay: 0.055 * i }}
-                  className="group relative flex w-[78%] max-w-xs shrink-0 snap-center flex-col rounded-[1.6rem] bg-white p-4 text-center shadow-food md:w-auto md:max-w-none"
-                >
-                  <span className="absolute left-3 top-4 z-10 -rotate-6 rounded-xl bg-brand-mid px-3 py-1 text-sm font-bold text-white">
-                    {money(d.percent)}٪ تخفیف
-                  </span>
-                  <img
-                    src={'/assets/' + d.image + '.webp'}
-                    className="mx-auto h-48 w-full object-contain transition-transform duration-300 group-hover:scale-105 lg:h-60"
-                    alt={d.name}
-                  />
-                  <h3 className="text-xl font-black text-brand-purple lg:text-2xl">{d.name}</h3>
-                  <p className="mb-3 mt-1 text-sm leading-6">{d.description}</p>
-                  <div className="mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-brand-purple/10 pt-3">
-                    <Pricing deal={d} />
-                    <Buy deal={d} compact />
-                  </div>
-                  <p className="mt-2 text-start text-xs text-green-800">
-                    <Price amount={d.original - d.price} /> صرفه‌جویی
-                  </p>
-                </motion.article>
-              ))}
-            </div>
-          </section>
+        <div className="mx-auto max-w-6xl section-before section-stack px-1 lg:px-6">
+          <ProductCarousel combos>
+            {combos.map((d, i) => (
+              <motion.article
+                key={d.slug}
+                initial={reduced ? false : { y: 12, opacity: 0.7 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.32, delay: 0.055 * i }}
+                className="group relative flex combo-item min-w-0 shrink-0 snap-start flex-col rounded-[1.6rem] bg-white card-pad text-center shadow-food"
+              >
+                <span className="absolute left-3 top-4 z-10 -rotate-6 rounded-xl bg-brand-mid px-3 py-1 text-sm font-bold text-white">
+                  {money(d.percent)}٪ تخفیف
+                </span>
+                <img
+                  src={'/assets/' + d.image + '.webp'}
+                  className="mx-auto h-48 w-full object-contain transition-transform duration-300 group-hover:scale-105 lg:h-60"
+                  alt={d.name}
+                />
+                <h3 className="text-xl font-black text-brand-purple lg:text-2xl">{d.name}</h3>
+                <p className="mb-4 mt-2 text-sm leading-7 lg:mt-3">{d.description}</p>
+                <div className="mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-brand-purple/10 pt-3">
+                  <Pricing deal={d} />
+                  <Buy deal={d} compact />
+                </div>
+                <p className="mt-2 text-start text-xs text-green-800">
+                  <Price amount={d.original - d.price} /> صرفه‌جویی
+                </p>
+              </motion.article>
+            ))}
+          </ProductCarousel>
           <Tickets />
           <Builder />
         </div>
