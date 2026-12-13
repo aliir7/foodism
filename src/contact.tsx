@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Navigation, Send } from 'lucide-react';
-import { useForm } from 'react-hook-form';
+import { ChoiceSelect } from './choice-select';
+import { Controller, useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
 import L from 'leaflet';
@@ -107,15 +108,16 @@ const schema = z.object({
 export function ContactForm() {
   const {
     register,
+    control,
     handleSubmit,
     reset,
     formState: { errors, isSubmitting },
-  } = useForm<z.infer<typeof schema>>({ resolver: zodResolver(schema) });
+  } = useForm<z.infer<typeof schema>>({ resolver: zodResolver(schema), defaultValues: { topic: '' } });
   const [status, set] = useState('');
   const input = 'min-h-12 w-full min-w-0 rounded-xl border border-brand-purple/20 bg-white px-3 text-sm';
   return (
     <form
-      className="mt-10 rounded-3xl bg-card p-5 shadow-food"
+      className="rounded-3xl bg-card p-5 shadow-food"
       noValidate
       onChange={() => set('')}
       onSubmit={handleSubmit(async (data) => {
@@ -146,12 +148,29 @@ export function ContactForm() {
           {...register('mobile')}
           className={input + ' text-right'}
         />
-        <select aria-label="موضوع" {...register('topic')} className={input}>
-          <option value="">موضوع</option>
-          <option>پیگیری سفارش</option>
-          <option>پیشنهاد</option>
-          <option>سایر</option>
-        </select>
+        <Controller
+          control={control}
+          name="topic"
+          render={({ field, fieldState }) => (
+            <ChoiceSelect
+              label="موضوع"
+              name={field.name}
+              value={field.value}
+              buttonRef={field.ref}
+              invalid={fieldState.invalid}
+              onBlur={field.onBlur}
+              onChange={(value) => {
+                field.onChange(value);
+                set('');
+              }}
+              options={[
+                ['پیگیری سفارش', 'پیگیری سفارش'],
+                ['پیشنهاد', 'پیشنهاد'],
+                ['سایر', 'سایر'],
+              ]}
+            />
+          )}
+        />
         <textarea
           rows={1}
           placeholder="پیام"
@@ -196,7 +215,7 @@ export default function Contact() {
   return (
     <>
       <InnerHeader />
-      <main className="mx-auto max-w-6xl px-2 py-8 lg:px-6 lg:py-14">
+      <main className="mx-auto max-w-6xl px-2 page-space section-stack lg:px-6">
         <div className="grid items-center gap-5 md:grid-cols-[2fr_3fr] lg:gap-16">
           <div>
             <h1 className="text-3xl font-black text-brand-purple lg:text-5xl">تماس با فودیسم</h1>

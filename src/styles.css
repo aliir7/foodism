@@ -24,3 +24,18 @@
 }
 .fries-signature{--size:clamp(6.75rem,31vw,9.5rem);position:absolute;top:-1.5rem;left:1%;width:var(--size);padding-top:calc(var(--size)/2 + .25rem)}
 @media(min-width:64rem){.fries-signature{--size:min(18%,12rem);top:-2.5rem;left:0;padding:0}}
+
+/* Section rhythm uses the Tailwind spacing unit (4px). */
+:root { --section-gap: --spacing(8); }
+@media (min-width: 48rem) { :root { --section-gap: --spacing(10); } }
+@media (min-width: 64rem) { :root { --section-gap: --spacing(12); } }
+.page-space { padding-block-start: var(--section-gap); }
+.section-before { margin-block-start: var(--section-gap); }
+.section-after { margin-block-end: var(--section-gap); }
+.section-stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--section-gap); }
+
+@media (pointer: fine) and (forced-colors: none) {
+  html { scrollbar-color: var(--color-brand-mid) var(--color-cream); }
+}
+.combo-rail { scrollbar-width: none; }
+.combo-rail::-webkit-scrollbar { display: none; }
