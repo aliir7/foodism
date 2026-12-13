@@ -10,12 +10,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
           persist-credentials: false
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+      - uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e
         with:
           node-version: '22'
+          package-manager-cache: false
       - name: Install and capture dependency warnings
         shell: bash
         run: |
@@ -24,6 +25,7 @@ jobs:
           if grep -i 'npm warn deprecated' npm-install.log; then
             echo '::warning::Deprecated dependencies detected; inspect install log and dependency tree.'
             npm ls --all > npm-dependency-tree.log 2>&1 || true
+            npm explain glob || true
           fi
       - run: npm run typecheck
       - run: npm test
@@ -31,7 +33,7 @@ jobs:
       - run: npm run build-storybook
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         if: always()
         with:
           name: foodism-qa
