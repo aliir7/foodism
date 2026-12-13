@@ -19,7 +19,7 @@ npm run build-storybook
 Home, category routes, menu search and sorting, product customization, persistent cart, checkout, simulated order tracking, favorites, demo profile, order history, offers, contact, about, 404. MSW GET /api/products and POST /api/orders; TanStack Query handles catalog and order mutation. Zustand persists locally. No payment gateway or real user accounts. Do not enter real personal data. Clear site storage to reset demo.
 
 ## Design
-Purple/yellow/cream brand, curved SVG sections, responsive cards, mobile bottom navigation. Reference artwork: reference.png and docs/inner-pages-concept.png. Food assets are generated standalone food cutouts with transparent backgrounds; see v1.1.0 notes. Typography uses system fallback, not Dastkhat. Storybook covers foundations, cards, buttons, shapes, brand, banner, quantity and order summary.
+Purple/yellow/cream brand, curved SVG sections, responsive cards, mobile bottom navigation. Reference artwork: reference.png and docs/inner-pages-concept.png. Food assets are generated standalone food cutouts with transparent backgrounds; see v1.1.0 notes. Typography uses locally hosted Dastkhat Variable WOFF2 (100–900, OFL 1.1); the English brand mark retains its separate type treatment. Storybook covers foundations, cards, buttons, shapes, brand, banner, quantity and order summary.
 
 ## Verification
 The authoring environment cannot resolve registry.npmjs.org; dependency installation, type checking with dependencies, actual browser rendering, production build and Storybook build have not been verified. Tests are supplied for local execution. Visual tests capture full-page screenshots at 7 widths; no approved pixel baseline exists yet. Review output in test-results. See docs/QA.md.
@@ -30,3 +30,9 @@ The authoring environment cannot resolve registry.npmjs.org; dependency installa
 - A single total-quantity selector drives header and mobile cart badges. Product card add buttons are independent of navigation and show item count.
 - Native React autoplay (5 seconds), manual controls, loop, touch swipes, pause on hover/focus, visibility and reduced motion. Native scroll-snap rail with arrows and swipe; six mock items allow desktop overflow. No new dependencies.
 - Added regression tests and Storybook examples. `cart-model` was compiled with the installed TypeScript compiler and seven direct Node assertions passed; full TS/TSX syntax check passed. Dependency-based build and browser tests remain unverified due to DNS failure.
+
+## v1.1.1-rc.1 — QA & visual polish
+See [candidate QA notes](docs/V1.1.1-QA.md). Release is pending verification.
+
+## v1.2.0 — Portfolio experience
+Layered hero crossfade, progress controls, order steps, refined cart and checkout, brand story and designer credit, accessible lightweight toast notifications. Mock-only ordering retained.
