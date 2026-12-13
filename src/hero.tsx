@@ -5,7 +5,7 @@ import {Header} from './header';
 import {money} from './data';
 import {CurvedSurface} from './shapes';
 const slides=[{title:'فودیسم',subtitle:'فست‌فود با کیفیت، سریع و خوشمزه',image:'hero',alt:'دابل برگر فودیسم',to:'/menu'},{title:'طعم تازه',subtitle:'یه برش از خوشمزگی با پیتزای تازه',image:'pizza',alt:'پیتزا پپرونی',to:'/product/pepperoni'},{title:'خوشمزه‌تر',subtitle:'هات‌داگ ویژه، با سس مخصوص فودیسم',image:'hotdog',alt:'هات داگ ویژه',to:'/product/special-hotdog'}];
-export const HERO_INTERVAL=5000;
+export const HERO_INTERVAL=3500;
 export function Hero({interval=HERO_INTERVAL}:{interval?:number}){
  const [active,setActive]=useState(0);const [paused,setPaused]=useState(false);const [hover,setHover]=useState(false);const [focused,setFocused]=useState(false);const [reduced,setReduced]=useState(()=>typeof window!=='undefined'&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);const [visible,setVisible]=useState(()=>typeof document==='undefined'||!document.hidden);const touch=useRef<{x:number;y:number}|null>(null);const remaining=useRef(interval);
  useEffect(()=>{const media=window.matchMedia('(prefers-reduced-motion: reduce)');const change=()=>setReduced(media.matches);const visibility=()=>setVisible(!document.hidden);media.addEventListener('change',change);document.addEventListener('visibilitychange',visibility);return()=>{media.removeEventListener('change',change);document.removeEventListener('visibilitychange',visibility)}},[]);
