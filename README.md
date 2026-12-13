@@ -39,3 +39,6 @@ Layered hero crossfade, progress controls, order steps, refined cart and checkou
 
 ## v1.2.1 — Release stabilization
 QA selectors scoped to the hero, synchronized slide timer and progress, swipe axis filtering, Docgen 0.9.1 scoped override (replaces glob with tinyglobby), Node 22, clean-install workflow, audit reports, and visual journey snapshots. CI generates the initial lockfile and publishes only that file after all tests pass, only for the unchanged main commit. Subsequent installs use npm ci. npm audit fix is non-forced; unresolved advisories require review.
+
+## v1.2.2 — Test tooling security
+Upgrade Vitest to 5.1.2 to address the audit findings in Vitest, @vitest/mocker and tinypool. Vitest 5.1.2 supports the installed Vite 6.4 series and requires Node 22.12+ (within the project's Node 22.x environment). The temporary security branch regenerates the lockfile and runs clean installation, audits, unit tests, app/Storybook builds and E2E before merging. CI rejects high/critical advisories and mismatched lockfiles on main.
